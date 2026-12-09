@@ -31,6 +31,6 @@ window.TIMETABLE = [
 // priority: معلمات لهن أولوية في الاحتياط (يُقدَّمن على غيرهن ما دامت القواعد تسمح).
 // ملاحظة: حُذفت حصص الصف الثاني من جدول Amal Alsuwat فصار 18 حصة.
 window.RULES = {
- noSubstitute: ["Lawaheth"],
+ noSubstitute: ["Lawaheth", "Athari Alhabsi", "Bachir Zahiya"],
  priority: ["Amal Alsuwat"]
 };
