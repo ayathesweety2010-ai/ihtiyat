@@ -62,3 +62,4 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:12px 16px 30p
   th,td{padding:5px 4px}
   td select{font-size:14px}
 }
+td.tm{white-space:nowrap;direction:ltr}

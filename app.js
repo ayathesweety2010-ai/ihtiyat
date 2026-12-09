@@ -9,7 +9,10 @@
     { key: 'Th', ar: 'الخميس' }
   ];
   var PERIODS = [1, 2, 3, 4, 5, 6, 7, 8];
-  var TIMES = { 1: '7:00', 2: '7:45', 3: '8:30', 4: '9:45', 5: '10:25', 6: '11:05', 7: '11:45', 8: '12:25' };
+  // التوقيت الشتوي: الحصة الرابعة تختلف بين الصف الأول وبقية الصفوف
+  var TIMES = { 1: '7:30 - 8:10', 2: '8:10 - 8:50', 3: '8:50 - 9:30', 4: '9:30 - 10:10', 5: '10:35 - 11:15', 6: '11:15 - 11:55', 7: '11:55 - 12:35', 8: '12:35 - 1:15' };
+  var TIMES_G1 = { 4: '9:55 - 10:35' };
+  function periodTime(p, cls) { return (/^G1/.test(cls) && TIMES_G1[p]) || TIMES[p]; }
   var ORD = ['', 'الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة'];
 
   var T = window.TIMETABLE;
@@ -189,7 +192,7 @@
       rows.forEach(function (s) {
         var tr = el('tr', s.sub ? null : { class: 'none' });
         tr.appendChild(el('td', null, ORD[s.period]));
-        tr.appendChild(el('td', null, TIMES[s.period]));
+        tr.appendChild(el('td', { class: 'tm' }, periodTime(s.period, s.cls)));
         tr.appendChild(el('td', null, s.cls));
         tr.appendChild(el('td', null, s.subject));
         var td = el('td', { class: 'sub-name' });
@@ -227,7 +230,7 @@
     Object.keys(state.absent).sort().forEach(function (name) {
       out.push('الغائبة: ' + name);
       lastPlan.slots.filter(function (s) { return s.absent === name; }).forEach(function (s) {
-        out.push('الحصة ' + ORD[s.period] + ' - ' + s.cls + ' (' + s.subject + '): ' + (s.sub || 'لا توجد معلمة متاحة'));
+        out.push('الحصة ' + ORD[s.period] + ' (' + periodTime(s.period, s.cls) + ') - ' + s.cls + ' (' + s.subject + '): ' + (s.sub || 'لا توجد معلمة متاحة'));
       });
       out.push('');
     });
