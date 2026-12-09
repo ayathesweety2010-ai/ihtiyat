@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توزيع حصص الاحتياط</title>
+<meta name="claude:search" content="أداة عربية لتوزيع حصص الاحتياط اليومية في مدرسة. تختار المستخدمة اليوم والمعلمة الغائبة فتُوزع حصصها على المعلمات الحاضرات الأقل حصصاً مع حد أقصى للحصص اليومية والمتتالية. تظهر النتيجة جدولاً قابلاً للتعديل والنسخ.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a1fb8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الاحتياط">
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.jpg" alt="شعار المدرسة" id="logo">
+  <h1>توزيع حصص الاحتياط</h1>
+  <p class="sub">مدارس الأندلس الصغيرة العالمية - الطائف</p>
+  <div class="staff"><span>المشرفة الأكاديمية: <b>آيات البحيري</b></span><span>مديرة المدرسة: <b>شذا العرابي</b></span></div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row">
+      <label for="day">اليوم</label>
+      <select id="day"></select>
+    </div>
+
+    <div class="row">
+      <label for="search">المعلمة الغائبة</label>
+      <input id="search" type="search" placeholder="اكتبي جزءاً من الاسم..." autocomplete="off">
+    </div>
+    <div id="teacherList" class="chips"></div>
+    <p class="hint">اضغطي على اسم المعلمة لتحديدها كغائبة. يمكن تحديد أكثر من معلمة.</p>
+
+    <details>
+      <summary>إعدادات القواعد</summary>
+      <div class="row small">
+        <label for="maxDay">الحد الأقصى للحصص في اليوم</label>
+        <input id="maxDay" type="number" min="1" max="8" value="6">
+      </div>
+      <div class="row small">
+        <label for="maxRun">الحد الأقصى للحصص المتتالية</label>
+        <input id="maxRun" type="number" min="1" max="8" value="5">
+      </div>
+      <div class="row small">
+        <label><input id="recessBreaks" type="checkbox"> الفسحة تقطع تتابع الحصص</label>
+      </div>
+      <div class="row small">
+        <label for="unavail">معلمات غير متاحات للاحتياط اليوم (لا يُسند لهن احتياط)</label>
+      </div>
+      <div id="unavailList" class="chips muted"></div>
+      <div class="row small" style="margin-top:10px">
+        <label>معلمات لهن أولوية في الاحتياط (يُقدَّمن قبل غيرهن)</label>
+      </div>
+      <div id="priorityList" class="chips prio"></div>
+    </details>
+
+    <button id="go" class="primary">وزّعي الاحتياط</button>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="result-head">
+      <h2 id="resultTitle"></h2>
+      <div class="actions">
+        <button id="copy">نسخ النص</button>
+        <button id="print">طباعة</button>
+      </div>
+    </div>
+    <div id="tables"></div>
+    <div class="sign"><span>المشرفة الأكاديمية: آيات البحيري</span><span>مديرة المدرسة: شذا العرابي</span></div>
+    <h3>عدد حصص المعلمات اليوم بعد التوزيع</h3>
+    <div id="loads" class="loads"></div>
+  </section>
+</main>
+
+<footer>
+  القواعد: الأولوية للمعلمة الأقل حصصاً في اليوم، بحد أقصى 6 حصص يومياً و5 حصص متتالية (مع احتساب الاحتياط). Lawaheth لا تأخذ احتياطاً، وAmal Alsuwat لها الأولوية.
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

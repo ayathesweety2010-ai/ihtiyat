@@ -1,0 +1,64 @@
+:root{color-scheme:light;--bg:#f4f5fa;--card:#fff;--ink:#1b2340;--mut:#5b6380;--acc:#0a1fb8;--acc2:#84d4ec;--accl:#e6f6fc;--bad:#b4233a;--badl:#fde8ec;--line:#dfe3ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#fff;color:var(--acc);padding:16px 16px 14px;text-align:center;border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#0a1fb8,#84d4ec,#ffd633,#ff9c1f,#ff8fb3,#ff4f80,#93f24a,#58ff58) 1}
+.logo{display:block;margin:0 auto 6px;width:min(320px,80%);height:auto}
+header h1{margin:0;font-size:1.5rem}
+.sub{margin:4px 0 0;color:var(--mut);font-size:.95rem}
+.staff{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-top:8px;font-size:.92rem;color:var(--ink)}
+.staff b{color:var(--acc)}
+.sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:10px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--mut)}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.row label{font-weight:600;min-width:120px}
+.row.small label{font-weight:400}
+select,input[type=search],input[type=number]{font:inherit;padding:8px 10px;border:1px solid #b9c3e0;border-radius:8px;background:#f8f9ff;color:var(--ink)}
+select option{background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+input[type=search]{flex:1;min-width:200px}
+input[type=number]{width:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.9rem;direction:ltr}
+.chip .n{color:var(--mut);font-size:.8rem;margin-inline-start:6px}
+.chip.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chip.on .n{color:#fff}
+.chips.muted .chip.on{background:#6b7280;border-color:#6b7280}
+.chips.prio .chip.on{background:var(--acc);border-color:var(--acc)}
+.hint{color:var(--mut);font-size:.85rem;margin:4px 0 12px}
+details{margin:8px 0 14px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;margin-bottom:8px}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc);width:100%;padding:12px;font-size:1.1rem;font-weight:700}
+.hidden{display:none}
+.result-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.result-head h2{margin:0;font-size:1.2rem}
+.actions{display:flex;gap:6px}
+h3{font-size:1rem;margin:18px 0 8px}
+h4{margin:14px 0 6px;direction:ltr;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--acc);color:#fff}
+td.sub-name{direction:ltr;font-weight:600}
+td select{width:100%;direction:ltr;background:var(--accl);color:var(--acc);font-weight:600;border-color:var(--acc2)}
+tr.none td{background:var(--badl);color:var(--bad)}
+.loads{display:flex;flex-wrap:wrap;gap:6px}
+.load{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:.85rem;direction:ltr}
+.load.got{background:var(--accl);border-color:var(--acc2)}
+.load.full{opacity:.55}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:12px 16px 30px}
+@media print{
+  footer,.card:first-child,.actions,.loads,h3{display:none!important}
+  .card{border:none}
+  td select{appearance:none;border:none}
+}
+@media(max-width:600px){
+  main{padding:10px}
+  .card{padding:12px}
+  .row label{min-width:0;width:100%}
+  select,input[type=search]{width:100%;font-size:16px}
+  .staff{flex-direction:column;align-items:center}
+  table{font-size:13px}
+  th,td{padding:5px 4px}
+  td select{font-size:14px}
+}
