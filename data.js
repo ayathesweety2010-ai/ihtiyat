@@ -32,5 +32,5 @@ window.TIMETABLE = [
 // ملاحظة: حُذفت حصص الصف الثاني من جدول Amal Alsuwat فصار 18 حصة.
 window.RULES = {
  noSubstitute: ["Lawaheth", "Athari Alhabsi", "Bachir Zahiya"],
- priority: ["Amal Alsuwat"]
+ priority: []
 };

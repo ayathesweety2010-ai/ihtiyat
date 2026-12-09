@@ -56,9 +56,10 @@
   function plan() {
     var s = settings();
     var day = state.day;
-    var busy = {}, subs = {}, present = [];
+    var busy = {}, subs = {}, present = [], week = {};
     T.forEach(function (t) {
       busy[t.name] = {};
+      week[t.name] = t.lessons.length;
       subs[t.name] = {};
       lessonsOn(t, day).forEach(function (l) { busy[t.name][l[1]] = l; });
       var hasLessons = Object.keys(busy[t.name]).length > 0;
@@ -89,7 +90,7 @@
     }
     function rank(a, b) {
       var pa = state.priority[a] ? 0 : 1, pb = state.priority[b] ? 0 : 1;
-      return pa - pb || load(a) - load(b) || subCount(a) - subCount(b) || a.localeCompare(b);
+      return pa - pb || load(a) - load(b) || subCount(a) - subCount(b) || week[a] - week[b] || a.localeCompare(b);
     }
 
     // Manual choices first, then fill the rest automatically.
