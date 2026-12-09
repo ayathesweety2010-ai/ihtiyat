@@ -37,6 +37,7 @@
     return {
       maxDay: parseInt($('maxDay').value, 10) || 6,
       maxRun: parseInt($('maxRun').value, 10) || 5,
+      maxSubs: parseInt($('maxSubs').value, 10) || 2,
       recessBreaks: $('recessBreaks').checked
     };
   }
@@ -79,6 +80,7 @@
     function eligible(n, p) {
       if (busy[n][p] || subs[n][p]) return false;
       if (load(n) + 1 > s.maxDay) return false;
+      if (subCount(n) + 1 > s.maxSubs) return false;
       var all = {};
       Object.keys(busy[n]).forEach(function (k) { all[k] = 1; });
       Object.keys(subs[n]).forEach(function (k) { all[k] = 1; });
@@ -255,7 +257,7 @@
       var first = document.querySelector('#teacherList .chip:not(.on)');
       if (first) { first.click(); $('search').value = ''; renderChips(); }
     };
-    ['maxDay', 'maxRun', 'recessBreaks'].forEach(function (id) {
+    ['maxDay', 'maxRun', 'maxSubs', 'recessBreaks'].forEach(function (id) {
       $(id).onchange = function () { if (!$('result').classList.contains('hidden')) render(); };
     });
     $('go').onclick = function () { render(); $('result').scrollIntoView({ behavior: 'smooth' }); };
